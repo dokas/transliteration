@@ -25,6 +25,7 @@ LK_ORDER = [
     'устаткування електротехнічних рішень', 'пожежна безпека', 'устаткування пожежної безпеки',
     'пнр, пожежна безпека', 'захист від блискавки', 'благоустрій',
 ]
+LK_ALIAS = {'устаткування етр': 'устаткування електротехнічних рішень'}
 FIELDS = ['lk', 'razdil', 'type', 'code', 'name', 'unit', 'qty', 'formula', 'source', 'old_qty', 'note']
 HEAD = Font(bold=True)
 SEC = PatternFill('solid', fgColor='DDEBF7')
@@ -47,7 +48,8 @@ def read_rows():
                 r = {k: (r.get(k) or '').strip() for k in FIELDS}
                 if not r['code'] and not r['name']:
                     continue
-                r['lk'] = r['lk'].lower() or os.path.basename(path)
+                lk = r['lk'].lower() or os.path.basename(path)
+                r['lk'] = LK_ALIAS.get(lk, lk)
                 r['_file'] = os.path.basename(path)
                 rows.append(r)
     return rows
