@@ -6,7 +6,7 @@ Layout per AVK help "Введення в АВК з файлів EXCEL", section 
     rows:   A=type  К | П | S | L | R | N | И        (no colon)
       К:  B=text
       S:  B=section name
-      П:  B=code  C=qty (number)  D=обґрунтування  E=код виду робіт
+      П:  B=code  C=qty (text, decimal comma)  D=обґрунтування  E=код виду робіт
           F=числові параметри (Н1=1,1#Н15=1,2)  G=зарплата  H=ринкова розцінка  I=зворотний матеріал  J=примітка
       L:  B=Н..=..#...     R/N: B=Н1#Н2...      И: B=25=17,6
 Usage: python3 build_avk_xls.py <file.txt> [...]   -> <file>.xls and <file>.xlsx next to each txt
@@ -51,7 +51,7 @@ def convert(path):
     ws.title = 'Лист1'
     for r in rows_from_txt(path):
         ws.append(r)
-    for row in ws.iter_rows(min_col=2, max_col=2):
+    for row in ws.iter_rows(min_col=2, max_col=3):
         for c in row:
             c.number_format = '@'
     wb.save(base + '.xlsx')
