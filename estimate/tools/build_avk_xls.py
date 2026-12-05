@@ -19,10 +19,8 @@ from openpyxl import Workbook
 
 
 def num(s):
-    try:
-        return float(s.replace(' ', '').replace(' ', '').replace(',', '.'))
-    except ValueError:
-        return s
+    # AVK reads numeric cells as '1.2' and rejects the dot (Помилка 39): keep quantity as text with a decimal comma
+    return s.replace(' ', '').replace('\u00a0', '').replace('.', ',')
 
 
 def rows_from_txt(path):
